@@ -1,6 +1,22 @@
 ---
 name: vulkan-learning-skill
 description: 仅在用户主动要求开始、继续或恢复完整的 Vulkan 1.4 系统学习旅程，或显式调用本 Skill 时使用；普通 Vulkan 问答、单一 API 查询、代码生成、调试、Validation、崩溃与性能请求不得触发。
+license: MIT
+metadata:
+  author: Vulkan 1.4 学习技能贡献者
+  version: 1.0.0
+  last-updated: '2026-07-19'
+  keywords:
+    - vulkan
+    - vulkan-1.4
+    - graphics
+    - learning
+    - education
+    - socratic-learning
+    - dynamic-rendering
+    - synchronization2
+    - timeline-semaphore
+    - swapchain
 ---
 
 # Vulkan 1.4 基础认知导师
