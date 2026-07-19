@@ -1,0 +1,6 @@
+interface:
+  display_name: "Vulkan 1.4 Learning"
+  short_description: "通过线性苏格拉底式课程建立现代 Vulkan 1.4 心智模型"
+  default_prompt: "使用 $vulkan-learning-skill 从 Stage 0 开始系统学习 Vulkan 1.4。"
+policy:
+  allow_implicit_invocation: false
