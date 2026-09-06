@@ -44,7 +44,13 @@
 
 ## 安装
 
-将仓库克隆到 Codex Skills 目录：
+推荐使用 skills CLI 一键安装，它会自动检测宿主（Codex、Claude Code、Cursor 等 30+ 工具）并安装到对应目录：
+
+```bash
+npx skills add oahc09/vulkan-learning-skill
+```
+
+也可以手动克隆到 Codex Skills 目录：
 
 ```bash
 git clone https://github.com/oahc09/vulkan-learning-skill.git \
@@ -53,7 +59,7 @@ git clone https://github.com/oahc09/vulkan-learning-skill.git \
 
 重新启动 Codex 或开启新会话，让 Skill 被重新发现。
 
-也可以将仓库克隆到任意目录，再把整个目录复制或链接到 `~/.codex/skills/vulkan-learning-skill`。
+手动克隆方式也可以将仓库克隆到任意目录，再把整个目录复制或链接到 `~/.codex/skills/vulkan-learning-skill`。
 
 ## 使用
 
