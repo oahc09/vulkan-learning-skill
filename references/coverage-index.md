@@ -46,14 +46,20 @@
 | present-mode | 8 | required | VK_KHR_surface | `knowledge-cards/objects/present-mode.md` | complete |
 | acquire-present | 8 | required | VK_KHR_swapchain | `knowledge-cards/objects/acquire-present.md` | complete |
 
+说明：对象表从 Stage 2 开始是刻意安排——Stage 0（显式控制动机）与 Stage 1（一帧主线）教学对象为概念与流程卡，全部列在下方“非对象覆盖”表中，并非遗漏。
+
 ## 非对象覆盖
 
-| Topic | Stage | Coverage | API status | Card |
-|---|---:|---|---|---|
-| GPU/Driver/Explicit Control | 0 | required | concept | `knowledge-cards/concepts/explicit-control.md` |
-| 一帧现代渲染流程 | 1 | required | mixed | `knowledge-cards/flows/frame-rendering-flow.md` |
-| Command 提交流程 | 3 | required | core | `knowledge-cards/flows/command-submit-flow.md` |
-| Render Pass / Framebuffer | 4 | historical | core historical path | `knowledge-cards/evolution/dynamic-rendering-evolution.md` |
-| 旧同步模型 | 7 | historical | core historical path | `knowledge-cards/evolution/synchronization2-evolution.md` |
-| Mesh Shader | 9 | extension | VK_EXT_mesh_shader | `knowledge-cards/evolution/extension-roadmap.md` |
-| Ray Tracing | 9 | extension | KHR extension family | `knowledge-cards/evolution/extension-roadmap.md` |
+`Status` 含义与对象表相同，`complete` 表示卡已就绪。
+
+| Topic | Stage | Coverage | API status | Card | Status |
+|---|---:|---|---|---|---|
+| GPU/Driver/Explicit Control | 0 | required | concept | `knowledge-cards/concepts/explicit-control.md` | complete |
+| 一帧现代渲染流程 | 1 | required | mixed | `knowledge-cards/flows/frame-rendering-flow.md` | complete |
+| Command 提交流程 | 3 | required | core | `knowledge-cards/flows/command-submit-flow.md` | complete |
+| 资源绑定流程 | 6 | required | core | `knowledge-cards/flows/resource-binding-flow.md` | complete |
+| Render Pass / Framebuffer | 4 | historical | core historical path | `knowledge-cards/evolution/dynamic-rendering-evolution.md` | complete |
+| 旧同步模型 | 7 | historical | core historical path | `knowledge-cards/evolution/synchronization2-evolution.md` | complete |
+| Acquire / Render / Present 流程 | 8 | required | VK_KHR_swapchain | `knowledge-cards/flows/presentation-flow.md` | complete |
+| Mesh Shader | 9 | extension | VK_EXT_mesh_shader | `knowledge-cards/evolution/extension-roadmap.md` | complete |
+| Ray Tracing | 9 | extension | KHR extension family | `knowledge-cards/evolution/extension-roadmap.md` | complete |

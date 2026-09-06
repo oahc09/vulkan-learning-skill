@@ -81,6 +81,44 @@ class SkillContract(unittest.TestCase):
         for target in re.findall(r"`(knowledge-cards/objects/[^`]+\.md)`", coverage):
             self.assertTrue((SKILL / "references" / target).is_file(), target)
 
+    def test_non_object_cards_and_coverage_are_bidirectional(self):
+        coverage = (SKILL / "references/coverage-index.md").read_text(encoding="utf-8")
+        sections = ["concepts", "flows", "evolution"]
+        for section in sections:
+            cards = sorted((SKILL / f"references/knowledge-cards/{section}").glob("*.md"))
+            self.assertGreater(len(cards), 0, section)
+            for card in cards:
+                self.assertIn(f"knowledge-cards/{section}/{card.name}", coverage, card.name)
+        for target in re.findall(
+            r"`(knowledge-cards/(?:concepts|flows|evolution)/[^`]+\.md)`", coverage
+        ):
+            self.assertTrue((SKILL / "references" / target).is_file(), target)
+
+    def test_frontmatter_is_well_formed(self):
+        def check(path: Path, required_keys: list[str]):
+            text = path.read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("---\n"), f"{path}: missing frontmatter")
+            end = text.find("\n---\n", 4)
+            self.assertGreater(end, 0, f"{path}: unterminated frontmatter")
+            block = text[4:end]
+            seen = set()
+            for line in block.splitlines():
+                self.assertRegex(
+                    line,
+                    r"^(\s*- |\s*[A-Za-z_][A-Za-z0-9_-]*:|#)",
+                    f"{path}: bad line {line!r}",
+                )
+                if not line.lstrip().startswith(("-", "#")):
+                    seen.add(line.strip().split(":", 1)[0].strip())
+            for key in required_keys:
+                self.assertIn(key, seen, f"{path}: missing {key}")
+
+        check(SKILL / "SKILL.md", ["name", "description", "license", "metadata"])
+        for card in (SKILL / "references/knowledge-cards").rglob("*.md"):
+            check(card, ["id", "type"])
+        for stage in (SKILL / "references/stages").glob("stage-*.md"):
+            check(stage, ["id", "title", "order", "previous", "next"])
+
     def test_runtime_rules_cover_behavior_scenarios(self):
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         method = (SKILL / "references/teaching-method.md").read_text(encoding="utf-8")

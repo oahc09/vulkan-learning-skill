@@ -63,6 +63,8 @@ git clone https://github.com/oahc09/vulkan-learning-skill.git \
 $vulkan-learning-skill 开始学习 Vulkan 1.4
 ```
 
+`$vulkan-learning-skill` 是 Codex 的调用语法。在其他宿主（如 ZCode、Claude）中，Skill 名称不变，请按该宿主的 Skill/斜杠命令方式调用（例如 `/vulkan-learning-skill`），或直接说“开始系统学习 Vulkan 1.4”触发。
+
 也可以直接提出完整学习请求：
 
 ```text
