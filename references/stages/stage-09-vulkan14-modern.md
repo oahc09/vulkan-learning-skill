@@ -3,7 +3,7 @@ id: stage-09-vulkan14-modern
 title: Vulkan 1.4 现代能力与演进
 order: 9
 previous: stage-08-presentation
-next: none
+next: stage-10-lifecycle
 estimated_minutes: 10
 ---
 # Learning Goal
@@ -73,4 +73,4 @@ Pass signals: Dynamic Rendering/Synchronization2/Timeline；Descriptor Buffer/Me
 # Completion
 用户能准确复述全局对象关系且不把扩展误称为 Core；课程状态变为 COURSE_COMPLETE。
 # Transition
-Foundation 完成：你已经拥有继续学习对象生命周期、现代渲染架构与 GPU 底层机制所需的地图。
+Foundation 完成：你现在有两个出口——说"开始复习"巩固薄弱点，或继续 Level 1 学习对象生命周期（Stage 10～13）。

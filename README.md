@@ -17,7 +17,7 @@
 
 ## 学习路线
 
-课程默认按 Stage 0 → Stage 9 线性推进：
+课程分三条路线与一个复习模式，Foundation 默认按 Stage 0 → Stage 9 线性推进：
 
 | Stage | 主题 | 核心认知 |
 |---:|---|---|
@@ -31,6 +31,12 @@
 | 7 | GPU 同步模型 | Fence、Semaphore、Barrier 与 Synchronization2 |
 | 8 | 结果如何显示 | Surface、Swapchain、Acquire 与 Present |
 | 9 | Vulkan 1.4 现代能力 | Core 主线回顾与扩展方向 |
+
+**Level 1（对象生命周期与正确性，Stage 10～13）**：对象生命周期与销毁顺序、Pool 批量分配回收、Frame in Flight 与 Fence 复用边界、验证层契约思维（含 6 张错误卡）。入口：Foundation 完成或明确要求。
+
+**Level 2（现代渲染架构，Stage 14～17）**：渲染图动机与模型、Bindless 资源访问、GPU-driven 渲染。入口：Level 1 完成。
+
+**复习模式**：Foundation 各 Stage 配有分级题库（`references/quizzes/`，回忆/理解/应用三级）；说"开始复习"或"考考我"进入，按薄弱点优先选题，不改变课程进度。
 
 ## 教学特点
 
@@ -86,6 +92,7 @@ $vulkan-learning-skill 开始学习 Vulkan 1.4
 超时
 跳过本题
 跳过本阶段
+开始复习 / 考考我
 暂停
 继续学习
 结束学习
@@ -95,17 +102,18 @@ $vulkan-learning-skill 开始学习 Vulkan 1.4
 
 ```text
 vulkan-learning-skill/
-├── SKILL.md                    # 触发边界与课程运行规则
+├── SKILL.md                    # 触发边界、路线入口与课程运行规则
 ├── agents/openai.yaml          # Codex UI 元数据
 ├── references/
-│   ├── learning-path.md        # Stage 路线与状态模型
-│   ├── teaching-method.md      # 提问、提示、跳过与恢复规则
+│   ├── learning-path.md        # 三路线 Stage 地图、Level 门控与状态模型
+│   ├── teaching-method.md      # 提问、提示、跳过、复习与恢复规则
 │   ├── accuracy-baseline.md    # Vulkan 1.4 准确性基线
-│   ├── coverage-index.md       # 核心对象双向覆盖索引
-│   ├── stages/                 # Stage 0～9 教学脚本
-│   └── knowledge-cards/        # 概念、对象、流程与演进卡
+│   ├── coverage-index.md       # 对象/非对象/错误卡三张覆盖索引
+│   ├── stages/                 # Stage 0～17 教学脚本（三条路线）
+│   ├── knowledge-cards/        # 概念、对象、流程、演进与错误卡
+│   └── quizzes/                # Foundation 分级题库
 ├── assets/diagrams/            # 教学信息图
-└── tests/                      # 结构与完整课程通路测试
+└── tests/                      # 结构、课程通路、Level 门控与复习测试
 ```
 
 ## 验证
@@ -125,10 +133,12 @@ python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py .
 测试覆盖以下行为：
 
 - Skill 显式触发与普通 Vulkan 问答不触发
-- Stage 0～9 的完整课程路径
+- Foundation Stage 0～9 的完整课程路径
+- Level 1/2 门控：未完成前置只给预览；复习不改路线进度
 - 正常回答、不知道、超时与两级提示
 - 跳过问题、跳过 Stage、暂停和恢复
-- Stage、知识卡、覆盖索引与图表引用完整性
+- Stage、知识卡（含错误卡）、题库、覆盖索引与图表引用完整性
+- 全部文件 frontmatter 结构校验
 - Vulkan 1.4 Core 与扩展状态边界
 
 ## 准确性基线
@@ -146,4 +156,4 @@ python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py .
 
 ## 当前范围
 
-当前版本对应 Foundation / Level 0，目标是在约 30～60 分钟内帮助初学者建立完整基础认知。后续可以在不加重基础路线的前提下扩展对象生命周期、现代渲染架构、GPU 底层机制、性能优化和渲染器设计。
+当前版本 v1.1 在 Foundation（Level 0，约 30～60 分钟）之上新增：Level 1 对象生命周期与正确性（Stage 10～13 + 错误卡）、Level 2 现代渲染架构（Stage 14～17）与复习模式（分级题库）。Foundation 主线内容不变重。后续可以在不加重已有路线的前提下扩展 GPU 底层机制、性能优化和渲染器设计。规格见 `prd-plan/` 下的 v1.0 与 v1.1 文档。

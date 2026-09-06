@@ -63,3 +63,20 @@
 | Acquire / Render / Present 流程 | 8 | required | VK_KHR_swapchain | `knowledge-cards/flows/presentation-flow.md` | complete |
 | Mesh Shader | 9 | extension | VK_EXT_mesh_shader | `knowledge-cards/evolution/extension-roadmap.md` | complete |
 | Ray Tracing | 9 | extension | KHR extension family | `knowledge-cards/evolution/extension-roadmap.md` | complete |
+| Frame Graph | 14 | required | concept | `knowledge-cards/concepts/frame-graph.md` | complete |
+| Bindless | 16 | required | core 1.2+ basis | `knowledge-cards/concepts/bindless.md` | complete |
+| Bindless 演进 | 16 | supporting | core 1.2+ / EXT | `knowledge-cards/evolution/bindless-evolution.md` | complete |
+| GPU-driven Rendering | 17 | required | concept | `knowledge-cards/concepts/gpu-driven.md` | complete |
+
+## 错误卡覆盖
+
+`type: error` 的卡按错误类别组织，用于 Stage 13 的契约思维教学；引用 VUID 只写类别，不要求记忆编号。
+
+| ID | Stage | Card | Status |
+|---|---|---|---|
+| err-descriptor-not-bound | 13 | `knowledge-cards/errors/err-descriptor-not-bound.md` | complete |
+| err-wrong-queue-family | 13 | `knowledge-cards/errors/err-wrong-queue-family.md` | complete |
+| err-image-layout-mismatch | 13 | `knowledge-cards/errors/err-image-layout-mismatch.md` | complete |
+| err-missing-sync | 13 | `knowledge-cards/errors/err-missing-sync.md` | complete |
+| err-premature-destroy | 13 | `knowledge-cards/errors/err-premature-destroy.md` | complete |
+| err-shader-input-mismatch | 13 | `knowledge-cards/errors/err-shader-input-mismatch.md` | complete |

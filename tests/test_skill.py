@@ -39,7 +39,7 @@ class SkillContract(unittest.TestCase):
 
     def test_all_stages_have_runtime_contract(self):
         stages = sorted((SKILL / "references/stages").glob("stage-*.md"))
-        self.assertEqual(len(stages), 10)
+        self.assertEqual(len(stages), 18)
         required = [
             "# Learning Goal", "# Position in the Main Flow",
             "# Prerequisite Recall", "# Opening Question", "# Socratic Flow",
@@ -118,6 +118,50 @@ class SkillContract(unittest.TestCase):
             check(card, ["id", "type"])
         for stage in (SKILL / "references/stages").glob("stage-*.md"):
             check(stage, ["id", "title", "order", "previous", "next"])
+
+    def test_error_cards_and_coverage_are_bidirectional(self):
+        coverage = (SKILL / "references/coverage-index.md").read_text(encoding="utf-8")
+        cards = sorted((SKILL / "references/knowledge-cards/errors").glob("*.md"))
+        self.assertGreaterEqual(len(cards), 6)
+        for card in cards:
+            self.assertIn(f"knowledge-cards/errors/{card.name}", coverage, card.name)
+        for target in re.findall(r"`(knowledge-cards/errors/[^`]+\.md)`", coverage):
+            self.assertTrue((SKILL / "references" / target).is_file(), target)
+
+    def test_quizzes_cover_foundation_stages(self):
+        quiz_dir = SKILL / "references/quizzes"
+        stage_ids = [
+            path.stem for path in sorted((SKILL / "references/stages").glob("stage-0*.md"))
+        ]
+        self.assertEqual(len(stage_ids), 10)
+        for stage_id in stage_ids:
+            quiz = quiz_dir / f"quiz-{stage_id}.md"
+            self.assertTrue(quiz.is_file(), stage_id)
+            text = quiz.read_text(encoding="utf-8")
+            meta = frontmatter(quiz)
+            self.assertEqual(meta.get("stage"), stage_id, quiz.name)
+            self.assertIn("level", meta, quiz.name)
+            for tier in ["## R1", "## R2", "## R3"]:
+                self.assertIn(tier, text, f"{quiz.name}: {tier}")
+            blocks = re.findall(r"^## R\d+[^\n]*\n(.*?)(?=\n## R\d+|\Z)", text, re.S | re.M)
+            self.assertEqual(len(blocks), 3, quiz.name)
+            for index, block in enumerate(blocks):
+                for field in ["Question:", "Expected:", "If-wrong:"]:
+                    self.assertIn(field, block, f"{quiz.name} R{index + 1}: {field}")
+                for target in re.findall(r"\]\((\.\./[^)]+)\)", block):
+                    self.assertTrue((quiz_dir / target).resolve().is_file(), target)
+
+    def test_level_routes_are_gated(self):
+        path = (SKILL / "references/learning-path.md").read_text(encoding="utf-8")
+        self.assertIn("current_level", path)
+        self.assertIn("LEVEL1_ENTRY", path)
+        self.assertIn("LEVEL2_ENTRY", path)
+        skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Level 1", skill)
+        self.assertIn("复习", skill)
+        for stage_file in ["stage-10-lifecycle.md", "stage-14-frame-graph-motivation.md"]:
+            text = (SKILL / "references/stages" / stage_file).read_text(encoding="utf-8")
+            self.assertIn("---", text)
 
     def test_runtime_rules_cover_behavior_scenarios(self):
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")

@@ -1,11 +1,11 @@
 ---
 name: vulkan-learning-skill
-description: 仅在用户主动要求开始、继续或恢复完整的 Vulkan 1.4 系统学习旅程，或显式调用本 Skill 时使用；普通 Vulkan 问答、单一 API 查询、代码生成、调试、Validation、崩溃与性能请求不得触发。
+description: 仅在用户主动要求开始、继续或恢复完整的 Vulkan 1.4 系统学习旅程，要求复习巩固已学内容，或显式调用本 Skill 时使用；普通 Vulkan 问答、单一 API 查询、代码生成、调试、Validation 错误诊断与性能请求不得触发。
 license: MIT
 metadata:
   author: Vulkan 1.4 学习技能贡献者
-  version: 1.0.0
-  last-updated: '2026-07-19'
+  version: 1.1.0
+  last-updated: '2026-09-06'
   keywords:
     - vulkan
     - vulkan-1.4
@@ -25,9 +25,14 @@ metadata:
 
 ## 启动边界
 
-- 仅响应明确的“开始/继续系统学习 Vulkan 1.4”或显式 `$vulkan-learning-skill` 调用。
-- 若请求是普通问答、API/参数查询、Demo、Debug、Validation、崩溃、性能或引擎实现，不进入课程；直接按普通请求处理。
+- 仅响应明确的“开始/继续系统学习 Vulkan 1.4”“开始复习/考考我”“学习对象生命周期/进入 Level 1/Level 2”或显式 `$vulkan-learning-skill` 调用。
+- 若请求是普通问答、API/参数查询、Demo、Debug、Validation 报错诊断、崩溃、性能或引擎实现，不进入课程；直接按普通请求处理。
 - 课程启动后保持教学模式，直到用户明确暂停或终止。
+
+## 路线与入口
+
+- 三条路线：Foundation（Stage 0～9）、Level 1 生命周期与正确性（Stage 10～13）、Level 2 现代渲染架构（Stage 14～17）；另有独立的复习模式。
+- Foundation 完成后 Stage 9 过渡给出双出口：复习或 Level 1。Level 2 需 Level 1 完成记录，未完成时只给一句话预览。入口条件详见 learning-path.md。
 
 ## 每次开始或恢复
 
@@ -48,9 +53,13 @@ metadata:
 
 ## 卡片与图
 
-- 按当前 Stage 的 `Required Cards` 读取权威卡；一次展示 1～3 张并压缩措辞。
+- 按当前 Stage 的 `Required Cards` 读取权威卡；一次展示 1～3 张并压缩措辞。Error Card 只讲错误类别与契约，不诊断用户的真实工程日志。
 - 不列创建参数、标志位全集、函数清单或代码。
 - 图像仅辅助；始终同时给出 Stage 文件中的文本流程降级表达。
+
+## 复习模式
+
+用户说“开始复习”“考考我”时进入：按 teaching-method.md 的选题优先级从 `references/quizzes/` 取题，每轮仍只问一个主要问题，复习不改变 `current_stage`。
 
 ## 暂停与准确性
 
